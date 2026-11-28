@@ -1,0 +1,29 @@
+Objective: measure stack and main addresses in ten fresh processes per build.
+randomize_va_space=2 (0 disabled, 1 partial, 2 includes heap randomization)
+[PASS] ASLR system setting
+pie | PID Stack Code
+3166 0x7ffc28b542a4 0x5c701dc0a189
+3169 0x7fff1a9b3c54 0x6283db6e4189
+3172 0x7ffdd90ce934 0x5dac756ca189
+3175 0x7fffae4e2354 0x619aff884189
+3178 0x7ffdaf1edc34 0x562ecddc0189
+3181 0x7ffea4ba60c4 0x567ba96cf189
+3184 0x7ffff339eb44 0x630572b07189
+3187 0x7ffff7012a84 0x59797c179189
+3190 0x7ffc15678324 0x61d702672189
+3193 0x7fff8588b584 0x5be354c84189
+nopie | PID Stack Code
+3196 0x7ffc30f66b04 0x401176
+3199 0x7fffa702a684 0x401176
+3202 0x7ffdd63e9364 0x401176
+3205 0x7ffcf3b62454 0x401176
+3208 0x7fff4645d5c4 0x401176
+3211 0x7fff51989c74 0x401176
+3214 0x7ffecdde4204 0x401176
+3217 0x7ffd210aa8c4 0x401176
+3220 0x7ffc864c3874 0x401176
+3223 0x7ffe02a06454 0x401176
+Distinct addresses | PIE stack 10, PIE code 10, non-PIE code 1
+[PASS] ASLR stack variation
+[PASS] PIE versus non-PIE code
+The sample measures stack and main addresses. Heap behavior and entropy are outside its scope.

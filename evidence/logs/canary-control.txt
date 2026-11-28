@@ -1,0 +1,90 @@
+
+build/canary-off:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .plt.sec:
+
+Disassembly of section .text:
+
+00000000000011c9 <main>:
+    11c9:	f3 0f 1e fa          	endbr64
+    11cd:	55                   	push   %rbp
+    11ce:	48 89 e5             	mov    %rsp,%rbp
+    11d1:	48 83 ec 20          	sub    $0x20,%rsp
+    11d5:	48 c7 45 f8 00 00 00 	movq   $0x0,-0x8(%rbp)
+    11dc:	00 
+    11dd:	eb 74                	jmp    1253 <main+0x8a>
+    11df:	48 83 7d f8 0f       	cmpq   $0xf,-0x8(%rbp)
+    11e4:	75 2a                	jne    1210 <main+0x47>
+    11e6:	48 8b 05 53 2e 00 00 	mov    0x2e53(%rip),%rax        # 4040 <stderr@GLIBC_2.2.5>
+    11ed:	48 8d 3d 14 0e 00 00 	lea    0xe14(%rip),%rdi        # 2008 <_IO_stdin_used+0x8>
+    11f4:	48 89 c1             	mov    %rax,%rcx
+    11f7:	ba 21 00 00 00       	mov    $0x21,%edx
+    11fc:	be 01 00 00 00       	mov    $0x1,%esi
+    1201:	e8 ca fe ff ff       	call   10d0 <fwrite@plt>
+    1206:	b8 02 00 00 00       	mov    $0x2,%eax
+    120b:	e9 e6 00 00 00       	jmp    12f6 <main+0x12d>
+    1210:	83 7d f4 00          	cmpl   $0x0,-0xc(%rbp)
+    1214:	75 2a                	jne    1240 <main+0x77>
+    1216:	48 8b 05 23 2e 00 00 	mov    0x2e23(%rip),%rax        # 4040 <stderr@GLIBC_2.2.5>
+    121d:	48 8d 3d 06 0e 00 00 	lea    0xe06(%rip),%rdi        # 202a <_IO_stdin_used+0x2a>
+    1224:	48 89 c1             	mov    %rax,%rcx
+    1227:	ba 18 00 00 00       	mov    $0x18,%edx
+    122c:	be 01 00 00 00       	mov    $0x1,%esi
+    1231:	e8 9a fe ff ff       	call   10d0 <fwrite@plt>
+    1236:	b8 02 00 00 00       	mov    $0x2,%eax
+    123b:	e9 b6 00 00 00       	jmp    12f6 <main+0x12d>
+    1240:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+    1244:	48 8d 50 01          	lea    0x1(%rax),%rdx
+    1248:	48 89 55 f8          	mov    %rdx,-0x8(%rbp)
+    124c:	8b 55 f4             	mov    -0xc(%rbp),%edx
+    124f:	88 54 05 e0          	mov    %dl,-0x20(%rbp,%rax,1)
+    1253:	e8 68 fe ff ff       	call   10c0 <getchar@plt>
+    1258:	89 45 f4             	mov    %eax,-0xc(%rbp)
+    125b:	83 7d f4 ff          	cmpl   $0xffffffff,-0xc(%rbp)
+    125f:	74 0a                	je     126b <main+0xa2>
+    1261:	83 7d f4 0a          	cmpl   $0xa,-0xc(%rbp)
+    1265:	0f 85 74 ff ff ff    	jne    11df <main+0x16>
+    126b:	48 8b 05 ae 2d 00 00 	mov    0x2dae(%rip),%rax        # 4020 <stdin@GLIBC_2.2.5>
+    1272:	48 89 c7             	mov    %rax,%rdi
+    1275:	e8 26 fe ff ff       	call   10a0 <ferror@plt>
+    127a:	85 c0                	test   %eax,%eax
+    127c:	74 27                	je     12a5 <main+0xdc>
+    127e:	48 8b 05 bb 2d 00 00 	mov    0x2dbb(%rip),%rax        # 4040 <stderr@GLIBC_2.2.5>
+    1285:	48 8d 3d b7 0d 00 00 	lea    0xdb7(%rip),%rdi        # 2043 <_IO_stdin_used+0x43>
+    128c:	48 89 c1             	mov    %rax,%rcx
+    128f:	ba 13 00 00 00       	mov    $0x13,%edx
+    1294:	be 01 00 00 00       	mov    $0x1,%esi
+    1299:	e8 32 fe ff ff       	call   10d0 <fwrite@plt>
+    129e:	b8 01 00 00 00       	mov    $0x1,%eax
+    12a3:	eb 51                	jmp    12f6 <main+0x12d>
+    12a5:	83 7d f4 ff          	cmpl   $0xffffffff,-0xc(%rbp)
+    12a9:	75 1d                	jne    12c8 <main+0xff>
+    12ab:	48 83 7d f8 00       	cmpq   $0x0,-0x8(%rbp)
+    12b0:	75 16                	jne    12c8 <main+0xff>
+    12b2:	48 8d 05 9e 0d 00 00 	lea    0xd9e(%rip),%rax        # 2057 <_IO_stdin_used+0x57>
+    12b9:	48 89 c7             	mov    %rax,%rdi
+    12bc:	e8 cf fd ff ff       	call   1090 <puts@plt>
+    12c1:	b8 00 00 00 00       	mov    $0x0,%eax
+    12c6:	eb 2e                	jmp    12f6 <main+0x12d>
+    12c8:	48 8d 55 e0          	lea    -0x20(%rbp),%rdx
+    12cc:	48 8b 45 f8          	mov    -0x8(%rbp),%rax
+    12d0:	48 01 d0             	add    %rdx,%rax
+    12d3:	c6 00 00             	movb   $0x0,(%rax)
+    12d6:	48 8d 45 e0          	lea    -0x20(%rbp),%rax
+    12da:	48 8d 15 86 0d 00 00 	lea    0xd86(%rip),%rdx        # 2067 <_IO_stdin_used+0x67>
+    12e1:	48 89 c6             	mov    %rax,%rsi
+    12e4:	48 89 d7             	mov    %rdx,%rdi
+    12e7:	b8 00 00 00 00       	mov    $0x0,%eax
+    12ec:	e8 bf fd ff ff       	call   10b0 <printf@plt>
+    12f1:	b8 00 00 00 00       	mov    $0x0,%eax
+    12f6:	c9                   	leave
+    12f7:	c3                   	ret
+
+Disassembly of section .fini:

@@ -1,0 +1,8 @@
+Objective: inspect the ELF stack request and measure actual stack permissions.
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+[PASS] NX ELF stack permissions
+Local address: 0x7ffeb117f95c
+7ffeb1161000-7ffeb1182000 rw-p 00000000 00:00 0                          [stack]
+[PASS] NX runtime stack permissions
+ELF RW requests read/write. Runtime rw-p reports readable, writable, private memory.
+This permission inspection leaves direct instruction execution untested.

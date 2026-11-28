@@ -1,0 +1,7 @@
+A stack canary is a guard value that the compiled function checks before it returns.
+We inspect main in two builds of the same code. Only one enables the guard.
+    1334:	e8 87 fd ff ff       	call   10c0 <__stack_chk_fail@plt>
+Only the protected build calls the guard failure handler from main.
+[PASS] Canary compiler insertion
+[UNVERIFIED] Canary runtime detection
+The disassembly can verify compiler insertion. Detection of corruption at runtime requires separate evidence.

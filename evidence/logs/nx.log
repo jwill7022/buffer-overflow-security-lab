@@ -1,0 +1,10 @@
+NX controls whether memory can hold executable instructions.
+Check 1 reads GNU_STACK to see what permissions the executable requests.
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x10
+[PASS] NX ELF stack permissions
+Check 2 uses the address of a local variable to find its live stack mapping.
+Local address: 0x7fff9f663b4c
+7fff9f645000-7fff9f666000 rw-p 00000000 00:00 0                          [stack]
+[PASS] NX runtime stack permissions
+ELF RW requests read and write access. In rw-p the dash means execute permission is absent.
+These observations check permissions independently of canaries. Instruction execution remains untested.

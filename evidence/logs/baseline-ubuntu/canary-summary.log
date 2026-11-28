@@ -1,0 +1,5 @@
+
+=== SECURITY TEST SUMMARY ===
+Canary compiler insertion          PASS
+Canary runtime detection           UNVERIFIED
+Total 2 | Passed 1 | Failed 0 | Skipped 0 | Unverified 1

@@ -1,0 +1,3 @@
+ASLR system setting	PASS
+ASLR stack variation	PASS
+PIE versus non-PIE code	PASS

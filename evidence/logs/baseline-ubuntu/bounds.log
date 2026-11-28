@@ -1,0 +1,20 @@
+Objective: validate input before each write and check the AddressSanitizer build.
+  plain-normal   exit 0 | Accepted: hello
+[PASS] plain-normal
+  normal         exit 0 | Accepted: hello
+[PASS] normal
+  empty          exit 0 | Accepted: 
+[PASS] empty
+  maximum        exit 0 | Accepted: abcdefghijklmno
+[PASS] maximum
+  oversized      exit 2 | Rejected: line exceeds 15 bytes.
+[PASS] oversized
+  eof            exit 0 | No input (EOF).
+[PASS] eof
+  eof-line       exit 0 | Accepted: abcdefghijklmno
+[PASS] eof-line
+  eof-oversized  exit 2 | Rejected: line exceeds 15 bytes.
+[PASS] eof-oversized
+  embedded-nul   exit 2 | Rejected: embedded NUL.
+[PASS] embedded-nul
+Exact output and exit status are required. Evidence covers the listed inputs.

@@ -1,0 +1,2 @@
+Local address: 0x7ffeb117f95c
+7ffeb1161000-7ffeb1182000 rw-p 00000000 00:00 0                          [stack]

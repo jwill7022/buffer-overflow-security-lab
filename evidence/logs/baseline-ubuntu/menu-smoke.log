@@ -1,0 +1,51 @@
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Explain the buffer overflow failure case
+2. Test the secure patch
+3. Verify stack canaries
+4. Verify non-executable stack (NX)
+5. Verify ASLR
+6. Compare accepted and rejected input
+7. Run all tests
+8. View saved results
+0. Exit
+========================================
+Invalid choice. Enter a number from 0 to 8.
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Explain the buffer overflow failure case
+2. Test the secure patch
+3. Verify stack canaries
+4. Verify non-executable stack (NX)
+5. Verify ASLR
+6. Compare accepted and rejected input
+7. Run all tests
+8. View saved results
+0. Exit
+========================================
+
+=== SECURITY TEST SUMMARY ===
+Intentional overflow reproduction  SKIPPED
+Linux toolchain                    SKIPPED
+Total 2 | Passed 0 | Failed 0 | Skipped 2 | Unverified 0
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Explain the buffer overflow failure case
+2. Test the secure patch
+3. Verify stack canaries
+4. Verify non-executable stack (NX)
+5. Verify ASLR
+6. Compare accepted and rejected input
+7. Run all tests
+8. View saved results
+0. Exit
+========================================

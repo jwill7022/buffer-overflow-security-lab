@@ -1,0 +1,23 @@
+The program holds up to 15 input bytes and reserves one byte for the string terminator.
+We check the text and exit code for each case. Most cases run with AddressSanitizer (ASan).
+Exit 0 means normal completion. Exit 2 means the input was rejected.
+  plain-normal   exit 0 | Accepted: hello
+[PASS] plain-normal
+  normal         exit 0 | Accepted: hello
+[PASS] normal
+  empty          exit 0 | Accepted: 
+[PASS] empty
+  maximum        exit 0 | Accepted: abcdefghijklmno
+[PASS] maximum
+  oversized      exit 2 | Rejected: line exceeds 15 bytes.
+[PASS] oversized
+  eof            exit 0 | No input (EOF).
+[PASS] eof
+  eof-line       exit 0 | Accepted: abcdefghijklmno
+[PASS] eof-line
+  eof-oversized  exit 2 | Rejected: line exceeds 15 bytes.
+[PASS] eof-oversized
+  embedded-nul   exit 2 | Rejected: embedded NUL.
+[PASS] embedded-nul
+A passing case matches both expectations and contains no ASan report.
+These results cover the inputs shown.

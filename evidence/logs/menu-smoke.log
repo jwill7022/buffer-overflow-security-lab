@@ -1,0 +1,99 @@
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Simulate an attempted buffer overflow
+2. Test accepted and rejected input
+3. Inspect compiler-inserted stack canaries
+4. Verify non-executable stack permissions (NX)
+5. Check address randomization (ASLR)
+6. Run all checks
+7. View the latest full summary
+0. Exit
+========================================
+Invalid choice. Enter a number from 0 to 7.
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Simulate an attempted buffer overflow
+2. Test accepted and rejected input
+3. Inspect compiler-inserted stack canaries
+4. Verify non-executable stack permissions (NX)
+5. Check address randomization (ASLR)
+6. Run all checks
+7. View the latest full summary
+0. Exit
+========================================
+
+=== overflow ===
+[SIMULATION] A diagram of an unchecked copy. All cells below are text labels.
+Buffer capacity: 16 bytes (15 text bytes plus a terminator).
+Example input: ABCDEFGHIJKLMNOPQ (17 text bytes plus a terminator).
+
+Modeled index | 0 through 15     | 16   17
+Cell owner    | buffer           | adjacent data
+Before copy   | ................ | O    K
+After copy    | ABCDEFGHIJKLMNOP | Q    NUL
+
+[SIMULATION] Attempted write at index 16 (Q): outside the buffer.
+[SIMULATION] Attempted write at index 17 (NUL): outside the buffer.
+The model shows adjacent data changing from O, K to Q, NUL.
+Real memory layout depends on the compiled program. This diagram uses no invalid memory access.
+In the patched program, the 16th text byte triggers rejection before it is stored.
+[SKIPPED] Intentional overflow reproduction
+Evidence: evidence/logs/overflow.log
+
+=== SECURITY TEST SUMMARY ===
+Intentional overflow reproduction  SKIPPED
+Total 1 | Passed 0 | Failed 0 | Skipped 1 | Unverified 0
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Simulate an attempted buffer overflow
+2. Test accepted and rejected input
+3. Inspect compiler-inserted stack canaries
+4. Verify non-executable stack permissions (NX)
+5. Check address randomization (ASLR)
+6. Run all checks
+7. View the latest full summary
+0. Exit
+========================================
+
+=== SECURITY TEST SUMMARY ===
+Intentional overflow reproduction  SKIPPED
+plain-normal                       PASS
+normal                             PASS
+empty                              PASS
+maximum                            PASS
+oversized                          PASS
+eof                                PASS
+eof-line                           PASS
+eof-oversized                      PASS
+embedded-nul                       PASS
+Canary compiler insertion          PASS
+Canary runtime detection           UNVERIFIED
+NX ELF stack permissions           PASS
+NX runtime stack permissions       PASS
+ASLR system setting                PASS
+ASLR stack variation               PASS
+PIE versus non-PIE code            PASS
+Total 17 | Passed 15 | Failed 0 | Skipped 1 | Unverified 1
+
+========================================
+   BUFFER OVERFLOW SECURITY LAB
+   ITIS 3200 - Course Project
+========================================
+1. Simulate an attempted buffer overflow
+2. Test accepted and rejected input
+3. Inspect compiler-inserted stack canaries
+4. Verify non-executable stack permissions (NX)
+5. Check address randomization (ASLR)
+6. Run all checks
+7. View the latest full summary
+0. Exit
+========================================

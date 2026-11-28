@@ -1,0 +1,5 @@
+
+=== SECURITY TEST SUMMARY ===
+NX ELF stack permissions           PASS
+NX runtime stack permissions       PASS
+Total 2 | Passed 2 | Failed 0 | Skipped 0 | Unverified 0

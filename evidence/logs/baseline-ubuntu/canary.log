@@ -1,0 +1,5 @@
+Objective: find the stack-check failure call in the protected function and compare a control build.
+    1334:	e8 87 fd ff ff       	call   10c0 <__stack_chk_fail@plt>
+[PASS] Canary compiler insertion
+[UNVERIFIED] Canary runtime detection
+This comparison checks generated code. Runtime detection remains unmeasured.

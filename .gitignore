@@ -1,0 +1,44 @@
+# Build products and temporary files
+/build/
+*.o
+*.obj
+*.exe
+*.out
+*.tmp
+*.bak
+*.swp
+*~
+core
+core.[0-9]*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local editor settings, credentials, and private course material
+/.vscode/
+/.idea/
+/local-config/
+/private/
+.env
+.env.*
+!.env.example
+.aws/
+.ssh/
+.netrc
+.git-credentials
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Keep reviewed text evidence and the screenshot instructions
+/evidence/screenshots/*
+!/evidence/screenshots/README.md
+
+/buffer-overflow-security-lab/
+
+/docs/FINAL_REPORT.md

@@ -1,0 +1,9 @@
+plain-normal	PASS
+normal	PASS
+empty	PASS
+maximum	PASS
+oversized	PASS
+eof	PASS
+eof-line	PASS
+eof-oversized	PASS
+embedded-nul	PASS

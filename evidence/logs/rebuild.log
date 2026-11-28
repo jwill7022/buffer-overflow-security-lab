@@ -1,0 +1,13 @@
+Linux 6.6.114.1-microsoft-standard-WSL2 x86_64
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -fstack-protector-all src/patched.c -o build/patched
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -fsanitize=address -fno-omit-frame-pointer -fno-pie -no-pie src/patched.c -o build/patched-asan
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -fno-stack-protector src/patched.c -o build/canary-off
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -Wl,-z,noexecstack src/nx_probe.c -o build/nx_probe
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -fPIE -pie src/aslr_probe.c -o build/aslr-pie
+gcc -std=c11 -Wall -Wextra -Wformat=2 -O0 -g -fno-pie -no-pie src/aslr_probe.c -o build/aslr-nopie
