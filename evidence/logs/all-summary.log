@@ -1,6 +1,10 @@
 
 === SECURITY TEST SUMMARY ===
 Intentional overflow reproduction  SKIPPED
+Same input against patched program PASS
+Unprotected vulnerable fixture crashes PASS
+Protected vulnerable fixture detects corruption PASS
+Controlled return-address hijack   UNVERIFIED
 plain-normal                       PASS
 normal                             PASS
 empty                              PASS
@@ -11,10 +15,9 @@ eof-line                           PASS
 eof-oversized                      PASS
 embedded-nul                       PASS
 Canary compiler insertion          PASS
-Canary runtime detection           UNVERIFIED
 NX ELF stack permissions           PASS
 NX runtime stack permissions       PASS
 ASLR system setting                PASS
 ASLR stack variation               PASS
 PIE versus non-PIE code            PASS
-Total 17 | Passed 15 | Failed 0 | Skipped 1 | Unverified 1
+Total 20 | Passed 18 | Failed 0 | Skipped 1 | Unverified 1

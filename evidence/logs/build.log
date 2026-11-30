@@ -1,7 +1,9 @@
-Linux 6.6.114.1-microsoft-standard-WSL2 x86_64
-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
-Copyright (C) 2025 Free Software Foundation, Inc.
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-make: Nothing to be done for 'binaries'.
+make[1]: Entering directory '/mnt/c/Users/jamal/Desktop/School/Fall 2026/ITIS-3200/Final Project/buffer-overflow-security-lab'
+make[1]: Nothing to be done for 'binaries'.
+make[1]: Leaving directory '/mnt/c/Users/jamal/Desktop/School/Fall 2026/ITIS-3200/Final Project/buffer-overflow-security-lab'

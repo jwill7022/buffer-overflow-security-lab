@@ -15,6 +15,7 @@ while true; do
 5. Check address randomization (ASLR)
 6. Run all checks
 7. View the latest full summary
+8. Compare vulnerable and protected overflow builds
 0. Exit
 ========================================
 MENU
@@ -33,7 +34,8 @@ MENU
                 echo 'Choose option 6 to generate a full summary.'
             fi
             ;;
+        8) bash tests/check.sh attack ;;
         0) break ;;
-        *) echo 'Invalid choice. Enter a number from 0 to 7.' ;;
+        *) echo 'Invalid choice. Enter a number from 0 to 8.' ;;
     esac
 done

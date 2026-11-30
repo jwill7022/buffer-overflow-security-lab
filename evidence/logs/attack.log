@@ -1,0 +1,10 @@
+Using the same 128-byte input for each build. This is a crash/canary check, not a return-address hijack demonstration.
+Patched exit 2 | Rejected: line exceeds 15 bytes.
+[PASS] Same input against patched program
+tests/check.sh: line 183:   747 Segmentation fault      (core dumped) build/vulnerable-off < "$input" > "$output" 2>&1
+Unprotected vulnerable exit 139 | [PASS] Unprotected vulnerable fixture crashes
+tests/check.sh: line 183:   749 Aborted                 (core dumped) build/vulnerable-protected < "$input" > "$output" 2>&1
+Canary protected exit 134 | *** stack smashing detected ***: terminated
+[PASS] Protected vulnerable fixture detects corruption
+[UNVERIFIED] Controlled return-address hijack
+This fixture demonstrates unchecked copying and a compiler canary response. It does not claim control-flow takeover.

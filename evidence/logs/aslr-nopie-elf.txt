@@ -10,11 +10,11 @@ ELF Header:
   Version:                           0x1
   Entry point address:               0x401090
   Start of program headers:          64 (bytes into file)
-  Start of section headers:          15120 (bytes into file)
+  Start of section headers:          15128 (bytes into file)
   Flags:                             0x0
   Size of this header:               64 (bytes)
   Size of program headers:           56 (bytes)
-  Number of program headers:         14
+  Number of program headers:         13
   Size of section headers:           64 (bytes)
   Number of section headers:         37
   Section header string table index: 36

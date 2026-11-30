@@ -4,14 +4,18 @@ ITIS 3200 · Security Mechanisms in Practice
 
 ## Project overview
 
-This lab shows how a C program can safely handle a line of input when the caller controls its length and contents. It pairs a memory-safe overflow simulation with real tests of bounds checking, compiler-inserted canaries, non-executable stack permissions (NX), and address space layout randomization (ASLR).
+This lab studies how a C command-line program handles a line supplied on standard input. Its user is a local operator; its protected asset is the integrity and availability of the process. The threat model is a local user who can supply oversized input, but has no privileged access. The main threat is an unchecked write corrupting process memory and changing program behavior or causing a crash.
+
+The project treats bounds-checked input as the primary mechanism. Stack canaries and non-executable stack permissions (NX) are the two supporting mechanisms: canaries detect some stack overwrites before a function returns, while NX prevents instruction execution from a non-executable stack. ASLR is measured as an additional system observation, not counted as a third supporting mechanism in the project's mechanism justification. The lab also includes a memory-safe simulation and an isolated crash/canary comparison.
 
 ## What we implemented
 
 - **Overflow simulation.** A before-and-after diagram shows how 17 input bytes plus a terminator could extend beyond a 16-byte buffer and affect two neighboring cells. The simulation uses text labels. No actual memory corruption occurs.
 - **Bounds-checked C program.** The program checks capacity before each write, accepts up to 15 input bytes, and reserves one byte for the string terminator. Nine automated checks cover normal input and boundary cases.
 - **Stack canary inspection.** Disassembly shows a reference to the canary failure handler in the protected build and its absence in the control build.
-- **Independent NX and ASLR checks.** One probe inspects stack permissions. Another samples addresses across separate process launches.
+- **Isolated overflow comparison.** A separate intentionally unsafe fixture compares a normal oversized line against the patched program, an unprotected build, and a canary-protected build. The test records outcomes; it does not construct a return-address payload or claim a hijack.
+- **NX check.** A probe inspects requested ELF stack permissions and the live stack mapping.
+- **ASLR observation.** A separate probe samples addresses across process launches as supplemental context.
 
 ## Technologies used
 
@@ -48,15 +52,20 @@ C11, Bash, GCC, GNU Make, AddressSanitizer, GNU Binutils (`readelf` and `objdump
 | 5 | Check address randomization across process launches. |
 | 6 | Run all checks. |
 | 7 | View the latest full summary. |
+| 8 | Compare patched, unprotected, and canary-protected overflow builds. |
 | 0 | Exit. |
 
 ## Experimental results
 
 | Total checks | Passed | Failed | Skipped | Unverified |
 | ---: | ---: | ---: | ---: | ---: |
-| 17 | 15 | 0 | 1 | 1 |
+| 20 | 18 | 0 | 1 | 1 |
 
-All nine input checks passed. The skip was for actual overflow reproduction. Runtime canary detection remains unverified. [Saved Ubuntu results](evidence/logs/all-summary.log) · [Detailed results](docs/EXPERIMENTAL_RESULTS.md)
+The latest full run used Ubuntu 24.04 / GCC 13.3.0 under WSL2. All nine safe-input checks passed. The comparison observed the unprotected fixture crash and the protected fixture abort with a canary message. A controlled code hijack remains unverified. [Saved results](evidence/logs/all-summary.log) · [Detailed results](docs/EXPERIMENTAL_RESULTS.md)
+
+The [final report draft](docs/FINAL_REPORT.md) contains the technical analysis and AI appendix. Group member names and the students' own review/verification details still need to be completed by the team.
+
+The assignment's registration-number seed script is not included in this repository. The comparison therefore uses a configurable oversized input length (default 128 bytes), not a seed-derived offset. Set `LAB_OVERFLOW_BYTES` from the course instructions when that script/value is available. The unprotected run expects a crash on the supported Linux/GCC setup; behavior can vary by compiler and platform. This test does not demonstrate a chosen return-address hijack.
 
 ## How we addressed the TA’s feedback
 

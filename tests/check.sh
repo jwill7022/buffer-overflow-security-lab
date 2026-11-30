@@ -5,7 +5,7 @@ cd -- "$(dirname -- "$0")/.." || exit 1
 logs=evidence/logs
 mkdir -p "$logs" || exit 1
 selection=${1:-all}
-case $selection in all|bounds|canary|nx|aslr|overflow) ;; *) exit 2 ;; esac
+case $selection in all|bounds|canary|nx|aslr|overflow|attack) ;; *) exit 2 ;; esac
 results="$logs/$selection-results.tsv"
 : > "$results" || exit 1
 
@@ -61,8 +61,12 @@ canary() {
     else
         result 'Canary compiler insertion' UNVERIFIED
     fi
-    result 'Canary runtime detection' UNVERIFIED
-    echo 'The disassembly can verify compiler insertion. Detection of corruption at runtime requires separate evidence.'
+    if [[ $selection != all ]]; then
+        result 'Canary runtime detection' UNVERIFIED
+        echo 'The disassembly can verify compiler insertion. Run the full suite or attack check for runtime detection evidence.'
+    else
+        echo 'Runtime canary detection is covered by the isolated overflow comparison in this full-suite run.'
+    fi
 }
 
 nx() {
@@ -176,6 +180,53 @@ overflow() {
     result 'Intentional overflow reproduction' SKIPPED
 }
 
+attack() {
+    local count=${LAB_OVERFLOW_BYTES:-128} input="$logs/overflow-input.txt"
+    local status=0 output
+    if [[ ! $count =~ ^[0-9]+$ ]] || ((count < 17 || count > 4096)); then
+        echo 'LAB_OVERFLOW_BYTES must be an integer from 17 through 4096.'
+        result 'Overflow fixture configuration' FAIL
+        return
+    fi
+    # A plain oversized string exercises the intentionally unsafe fixture; it
+    # does not contain an address, shellcode, or a code-reuse payload.
+    head -c "$count" /dev/zero | tr '\0' A > "$input"
+    printf '\n' >> "$input"
+    echo "Using the same $count-byte input for each build. This is a crash/canary check, not a return-address hijack demonstration."
+
+    output="$logs/attack-patched.txt"
+    status=0
+    build/patched < "$input" > "$output" 2>&1 || status=$?
+    printf 'Patched exit %s | ' "$status"; cat "$output"
+    if [[ $status == 2 ]] && grep -q 'Rejected: line exceeds 15 bytes.' "$output"; then
+        result 'Same input against patched program' PASS
+    else
+        result 'Same input against patched program' FAIL
+    fi
+
+    output="$logs/attack-vulnerable-off.txt"
+    status=0
+    build/vulnerable-off < "$input" > "$output" 2>&1 || status=$?
+    printf 'Unprotected vulnerable exit %s | ' "$status"; cat "$output"
+    if ((status >= 128 && status <= 255)); then
+        result 'Unprotected vulnerable fixture crashes' PASS
+    else
+        result 'Unprotected vulnerable fixture crashes' FAIL
+    fi
+
+    output="$logs/attack-vulnerable-protected.txt"
+    status=0
+    build/vulnerable-protected < "$input" > "$output" 2>&1 || status=$?
+    printf 'Canary protected exit %s | ' "$status"; cat "$output"
+    if ((status != 0)) && grep -Eqi 'stack smashing detected|stack-protector' "$output"; then
+        result 'Protected vulnerable fixture detects corruption' PASS
+    else
+        result 'Protected vulnerable fixture detects corruption' UNVERIFIED
+    fi
+    result 'Controlled return-address hijack' UNVERIFIED
+    echo 'This fixture demonstrates unchecked copying and a compiler canary response. It does not claim control-flow takeover.'
+}
+
 run_check() {
     if [[ -t 1 && -z ${NO_COLOR:-} && ${TERM:-dumb} != dumb ]]; then
         printf '\n\033[36m=== %s ===\033[0m\n' "$1"
@@ -193,7 +244,15 @@ run_check() {
 }
 
 if [[ $selection == all || $selection == overflow ]]; then run_check overflow; fi
-if [[ $selection != overflow ]]; then
+if [[ $selection == all || $selection == attack ]]; then
+    if { uname -smr; gcc --version; make build/patched build/vulnerable-off build/vulnerable-protected; } > "$logs/build.log" 2>&1; then
+        run_check attack
+    else
+        cat "$logs/build.log"
+        result 'Overflow fixture build' FAIL
+    fi
+fi
+if [[ $selection != overflow && $selection != attack ]]; then
     targets=(binaries)
     tools=(gcc make)
     case $selection in
